@@ -11,21 +11,51 @@
  */
 class Solution {
 public:
-   void helper(TreeNode* root,vector<int>& v){
-            if(root==NULL)
-            return;
+//    void helper(TreeNode* root,vector<int>& v){
+//             if(root==NULL)
+//             return;
 
             
-            helper(root->left,v);
-            v.push_back(root->val);
-            helper(root->right,v);
-        }
-		vector<int> inorderTraversal(TreeNode* root){
+//             helper(root->left,v);
+//             v.push_back(root->val);
+//             helper(root->right,v);
+//         }
+// 		vector<int> inorderTraversal(TreeNode* root){
 	        
-            vector<int>ans;
-            helper(root,ans);
+//             vector<int>ans;
+//             helper(root,ans);
 
-            return ans;
+//             return ans;
 
-		}
+// 		}
+       
+
+       // iterative method
+
+       vector<int>inorderTraversal(TreeNode* root){
+             
+             vector<int>inorder;
+
+             stack<TreeNode*>st;
+
+             while(true){
+                if(root!=NULL) 
+                  {
+                    st.push(root);
+                    root=root->left;
+                    }
+                    else
+                    {
+                        if(st.empty()==true) break;
+
+                        root=st.top();
+                        st.pop();
+                        inorder.push_back(root->val);
+                        root=root->right;
+                    }
+                    
+             }
+             return inorder;
+
+       }
 };
