@@ -15,7 +15,7 @@ public:
             if (nums[i] > 0) break;
 
             // Skip duplicate values for the first element
-            if (i > 0 && nums[i] == nums[i - 1]) continue;
+           if (i > 0 && nums[i] == nums[i - 1]) continue;
 
             int left = i + 1;
             int right = n - 1;
